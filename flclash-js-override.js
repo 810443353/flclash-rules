@@ -39,7 +39,7 @@ const regions = [
 ];
 
 const otherAiRegion = /🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇨🇦|🇦🇺|英国|英國|德国|德國|法国|法國|荷兰|荷蘭|加拿大|澳大利亚|澳大利亞|(?:^|[^a-z])(?:UK|GB|DE|FR|NL|CA|AU|Germany|France|Canada|Australia)(?:[^a-z]|$)/i;
-const infoRegex = /剩[余餘](?:流量|额度|額度|[:：\s]*\d)|(?:流量|套餐|订阅|訂閱).{0,4}(?:剩[余餘]|到期|重置)|(?:到期|过期|過期|重置)(?:时间|時間|日期|[:：\s]*\d)|(?:官[网網]|[订訂][阅閱]地址)[:：\s]|(?:expire[ds]?|expiry|traffic (?:left|remaining)|remaining traffic)(?:[^a-z]|$)/i;
+const infoRegex = /剩[余餘](?:流量|额度|額度|[:：\s]*\d)|(?:流量|套餐|订阅|訂閱).{0,4}(?:剩[余餘]|到期|重置)|(?:到期|过期|過期|重置)(?:时间|時間|日期|[:：\s]*\d)|(?:官[网網]|[订訂][阅閱]地址|[导導]航|[发發]布|防失[联聯]|失[联聯]|群[组組]|[频頻]道|客服|通知|公告|售[后後]|[网網]址|[备備]用)(?:[页頁]|地址|入口|[链鏈]接)?[:：\s]|防失[联聯]|[导導]航[页頁]|[发發]布[页頁]|最新[网網]址|官方群|[电電][报報]群|TG群|[联聯][系繫]客服|(?:expire[ds]?|expiry|traffic (?:left|remaining)|remaining traffic)(?:[^a-z]|$)/i;
 
 function main(config) {
   if (!config || typeof config !== "object") return config;
@@ -206,6 +206,11 @@ function main(config) {
       "+.local",
       "+.msftconnecttest.com",
       "+.msftncsi.com",
+      "localhost.ptlogin2.qq.com",
+      "*.*.*.srv.nintendo.net",
+      "*.*.stun.playstation.net",
+      "xbox.*.*.microsoft.com",
+      "*.*.xboxlive.com",
       "+.stun.*.*",
       "+.stun.*.*.*",
       "time.*.com",
@@ -245,6 +250,8 @@ function main(config) {
     ai: "category-ai-!cn",
     google: "google",
     github: "github",
+    gitlab: "gitlab",
+    atlassian: "atlassian",
     games_cn: "category-games@cn",
     microsoft_cn: "microsoft@cn",
     microsoft: "microsoft",
@@ -254,7 +261,12 @@ function main(config) {
     proxy_site: "geolocation-!cn",
     cn_site: "cn",
   });
-  addRp("geoip", { private_ip: "private", telegram_ip: "telegram", cn_ip: "cn" });
+  addRp("geoip", {
+    private_ip: "private",
+    google_ip: "google",
+    telegram_ip: "telegram",
+    cn_ip: "cn",
+  });
   config["rule-providers"] = rp;
 
   config.rules = [
@@ -266,7 +278,10 @@ function main(config) {
     ...(blockGoogleQuic ? ["AND,((RULE-SET,google),(NETWORK,UDP),(DST-PORT,443)),REJECT"] : []),
     "RULE-SET,ai," + group.ai,
     "RULE-SET,google," + group.google,
+    "RULE-SET,google_ip," + group.google + ",no-resolve",
     "RULE-SET,github," + group.github,
+    "RULE-SET,gitlab," + group.github,
+    "RULE-SET,atlassian," + group.github,
     "RULE-SET,games_cn,DIRECT",
     "RULE-SET,microsoft_cn,DIRECT",
     "RULE-SET,microsoft," + group.ms,
