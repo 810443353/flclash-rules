@@ -9,6 +9,10 @@ const office = [];
 const customRules = [
   // "DOMAIN-SUFFIX,example.com,🚀节点选择",
   // "DOMAIN-SUFFIX,某国内站.com,DIRECT",
+  // 拦截 T3 Code 遥测上报
+  "DOMAIN-SUFFIX,ingest.t3.codes,REJECT",
+  // 如不使用 Axiom 且需一并拦截 T3 Connect 中继诊断，可取消下一行注释
+  // "DOMAIN-SUFFIX,axiom.co,REJECT",
 ];
 // 仅拦截 Google/YouTube 的 QUIC (UDP/443)，既避免弱 UDP 节点看油管转圈，又不误伤国内 App；不需要可改为 false
 const blockGoogleQuic = true;
