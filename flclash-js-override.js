@@ -6,6 +6,14 @@
 // ==================================================================
 
 const office = [];
+// Meta 登录、账户中心、AI 和关联资源共用 AI 策略，具体出口由该组选择。
+const metaDomains = [
+  "meta.com", "meta.ai",
+  "facebook.com", "facebook.net", "fb.com", "fb.me",
+  "fbcdn.net", "fbcdn.com", "fbsbx.com", "fbsbx.net",
+  "instagram.com", "cdninstagram.com", "threads.net", "threads.com",
+];
+
 const customRules = [
   // "DOMAIN-SUFFIX,example.com,🚀节点选择",
   // "DOMAIN-SUFFIX,某国内站.com,DIRECT",
@@ -280,6 +288,8 @@ function main(config) {
     "RULE-SET,private_ip,DIRECT,no-resolve",
     "RULE-SET,ads," + group.ads,
     ...(blockGoogleQuic ? ["AND,((RULE-SET,google),(NETWORK,UDP),(DST-PORT,443)),REJECT"] : []),
+    // 保留前面的自定义、内网与广告规则，优先于通用代理和国内 IP 分流。
+    ...metaDomains.map((domain) => "DOMAIN-SUFFIX," + domain + "," + group.ai),
     "RULE-SET,ai," + group.ai,
     "RULE-SET,google," + group.google,
     "RULE-SET,google_ip," + group.google + ",no-resolve",
